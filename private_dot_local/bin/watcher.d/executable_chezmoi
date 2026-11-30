@@ -243,7 +243,7 @@ if [[ $# -eq 0 ]]; then
 	STATUS_OUTPUT=$(echo -e "$STATUS_OUTPUT" | sed '/^$/d')  # Remove empty lines.
 
 	if [[ -z $NOT_TRACKED && -z "$STATUS_OUTPUT" ]]; then
-		echo -e "${GREEN}✓${RESET} No change"
+		echo -e "${GREEN}✓${RESET} No change in tracked files"
 		exit 0
 	fi
 

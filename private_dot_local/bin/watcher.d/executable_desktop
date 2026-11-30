@@ -78,7 +78,7 @@ if [[ $# -eq 0 ]]; then
     done <<< "$monitor_list"
 
     if ! $has_changes; then
-        echo -e "${GREEN}✓${RESET} No change"
+        echo -e "${GREEN}✓${RESET} No change in any tracked .desktop file"
     fi
 elif [[ $# -eq 1 ]]; then
     if [[ "$1" == "resolve" ]]; then
@@ -96,7 +96,7 @@ elif [[ $# -eq 1 ]]; then
         done <<< "$monitor_list"
 
         if ! $has_changes; then
-            echo -e "${GREEN}✓${RESET} No change"
+            echo -e "${GREEN}✓${RESET} No change to resolve"
         else
             if gum confirm "Update desktop baseline ?"; then
                 while IFS= read -r app_file; do

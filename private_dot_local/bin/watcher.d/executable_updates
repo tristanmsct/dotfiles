@@ -91,6 +91,6 @@ else
     if [ -n "$output" ]; then
         echo "$output"
     else
-        echo -e "${GREEN}✓${RESET} No updates"
+        echo -e "${GREEN}✓${RESET} No update avaible"
     fi
 fi

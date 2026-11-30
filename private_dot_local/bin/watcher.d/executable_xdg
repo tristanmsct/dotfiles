@@ -57,30 +57,38 @@ display_diff() {
 }
 
 if [[ $# -eq 0 ]]; then
-	subsection "      .config      "
-	DIFF_OUTPUT=$(diff <(cat "$CONFIG_BASELINE") <(fd . "$XDG_CONFIG_HOME" -d 1 -H -x echo '{/}' | sort))
-	display_diff "$DIFF_OUTPUT"
+	CONFIG_DIFF=$(diff <(cat "$CONFIG_BASELINE") <(fd . "$XDG_CONFIG_HOME" -d 1 -H -x echo '{/}' | sort))
+	STATE_DIFF=$(diff <(cat "$STATE_BASELINE") <(fd . "$XDG_STATE_HOME" -d 1 -H -x echo '{/}' | sort))
+	SHARE_DIFF=$(diff <(cat "$SHARE_BASELINE") <(fd . "$XDG_DATA_HOME" -d 1 -H -x echo '{/}' | sort))
+	CACHE_DIFF=$(diff <(cat "$CACHE_BASELINE") <(fd . "$XDG_CACHE_HOME" -d 1 -H -x echo '{/}' | sort))
+	HOME_DIFF=$(diff <(cat "$HOME_BASELINE") <(fd . "$HOME" -d 1 -H -x echo '{/}' | sort))
 
-	subsection "    .local/state   "
-	DIFF_OUTPUT=$(diff <(cat "$STATE_BASELINE") <(fd . "$XDG_STATE_HOME" -d 1 -H -x echo '{/}' | sort))
-	display_diff "$DIFF_OUTPUT"
+	if [[ $CONFIG_DIFF ]] || [[ $STATE_DIFF ]] || [[ $SHARE_DIFF ]] || [[ $CACHE_DIFF ]] || [[ $HOME_DIFF ]]; then
 
-	subsection "    .local/share   "
-	DIFF_OUTPUT=$(diff <(cat "$SHARE_BASELINE") <(fd . "$XDG_DATA_HOME" -d 1 -H -x echo '{/}' | sort))
-	display_diff "$DIFF_OUTPUT"
+		subsection "      .config      "
+		display_diff "$CONFIG_DIFF"
 
-	subsection "       .cache      "
-	DIFF_OUTPUT=$(diff <(cat "$CACHE_BASELINE") <(fd . "$XDG_CACHE_HOME" -d 1 -H -x echo '{/}' | sort))
-	display_diff "$DIFF_OUTPUT"
+		subsection "    .local/state   "
+		display_diff "$STATE_DIFF"
 
-	DIFF_OUTPUT=$(diff <(cat "$HOME_BASELINE") <(fd . "$HOME" -d 1 -H -x echo '{/}' | sort))
-	if [[ -n "$DIFF_OUTPUT" ]]; then
-		subsection "       home      "
-		ADDITIONS=$(echo "$DIFF_OUTPUT" | grep "^>" | sed 's/^> /+ /')
-		DELETIONS=$(echo "$DIFF_OUTPUT" | grep "^<" | sed 's/^< /- /')
-		[ -n "$ADDITIONS" ] && echo -e "${RED}$ADDITIONS${RESET}"
-		[ -n "$DELETIONS" ] && echo -e "${RED}$DELETIONS${RESET}"
+		subsection "    .local/share   "
+		display_diff "$SHARE_DIFF"
+
+		subsection "       .cache      "
+		display_diff "$CACHE_DIFF"
+
+		if [[ -n "$HOME_DIFF" ]]; then
+			subsection "       home      "
+			ADDITIONS=$(echo "$DIFF_OUTPUT" | grep "^>" | sed 's/^> /+ /')
+			DELETIONS=$(echo "$DIFF_OUTPUT" | grep "^<" | sed 's/^< /- /')
+			[ -n "$ADDITIONS" ] && echo -e "${RED}$ADDITIONS${RESET}"
+			[ -n "$DELETIONS" ] && echo -e "${RED}$DELETIONS${RESET}"
+		fi
+
+	else
+        echo -e "${GREEN}✓${RESET} No change in any XDG file"
 	fi
+
 elif [[ $1 == "notes" ]]; then
 	shift
 	"$HOME/.local/bin/watcher.d/_xdgnotes" "$@"
