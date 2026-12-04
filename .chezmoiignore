@@ -36,6 +36,7 @@ README.md
 .config/evolution
 .config/euro-office
 .config/eww/colors-eww.scss
+.config/git
 .config/glow
 .config/go
 .config/gtk-2.0
@@ -184,9 +185,6 @@ README.md
 
 # SSH
 .ssh/*
-!.ssh/config
-!.ssh/github_ed25519
-!.ssh/github_ed25519.pub
 
 # States and caches
 .cache

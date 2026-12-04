@@ -3,9 +3,5 @@ encryption = "age"
 editor = "codium --wait"
 persistentState = "{{ .chezmoi.homeDir }}/.local/share/chezmoi/chezmoistate.boltdb"
 
-[age]
-    identity = "{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt"
-    symmetric = true
-
 [diff]
     pager = "delta"

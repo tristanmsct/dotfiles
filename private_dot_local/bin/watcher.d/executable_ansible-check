@@ -84,6 +84,7 @@ wanted_all="$(printf '%s\n%s\n' "$wanted_pacman" "$wanted_aur" | grep -v '^$' | 
 installed="$(pacman -Qqe | sort -u)"
 
 missing="$(comm -23 <(echo "$wanted_all") <(echo "$installed"))"
+missing="$(comm -23 <(echo "$missing") <(sort -u "$EXCLUDE_FILE" 2>/dev/null || true))"
 
 excluded="$(printf '%s\n%s\n' "$wanted_all" "$(sort -u "$EXCLUDE_FILE" 2>/dev/null || true)" | grep -v '^$' | sort -u)"
 untracked="$(comm -13 <(echo "$excluded") <(echo "$installed"))"
