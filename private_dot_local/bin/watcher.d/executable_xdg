@@ -63,7 +63,7 @@ if [[ $# -eq 0 ]]; then
 	CACHE_DIFF=$(diff <(cat "$CACHE_BASELINE") <(fd . "$XDG_CACHE_HOME" -d 1 -H -x echo '{/}' | sort))
 	HOME_DIFF=$(diff <(cat "$HOME_BASELINE") <(fd . "$HOME" -d 1 -H -x echo '{/}' | sort))
 
-	if [[ $CONFIG_DIFF ]] || [[ $STATE_DIFF ]] || [[ $SHARE_DIFF ]] || [[ $CACHE_DIFF ]] || [[ $HOME_DIFF ]]; then
+	if [[ -n $CONFIG_DIFF ]] || [[ -n $STATE_DIFF ]] || [[ -n $SHARE_DIFF ]] || [[ -n $CACHE_DIFF ]] || [[ -n $HOME_DIFF ]]; then
 
 		subsection "      .config      "
 		display_diff "$CONFIG_DIFF"
@@ -79,8 +79,8 @@ if [[ $# -eq 0 ]]; then
 
 		if [[ -n "$HOME_DIFF" ]]; then
 			subsection "       home      "
-			ADDITIONS=$(echo "$DIFF_OUTPUT" | grep "^>" | sed 's/^> /+ /')
-			DELETIONS=$(echo "$DIFF_OUTPUT" | grep "^<" | sed 's/^< /- /')
+			ADDITIONS=$(echo "$HOME_DIFF" | grep "^>" | sed 's/^> /+ /')
+			DELETIONS=$(echo "$HOME_DIFF" | grep "^<" | sed 's/^< /- /')
 			[ -n "$ADDITIONS" ] && echo -e "${RED}$ADDITIONS${RESET}"
 			[ -n "$DELETIONS" ] && echo -e "${RED}$DELETIONS${RESET}"
 		fi
