@@ -112,7 +112,8 @@
           "brave-nngceckbapebfimnlniiiahkandclblb-Default": "bitwarden",
           "brave-nngceckbapebfimnlniiiahkandclblb__popup_index.html-Default": "bitwarden",
           "brave-__home_tristan_.local_share_scripts_system_system-paths.html-Default": "cheatsheet",
-          "brave-__home_tristan_.local_share_scripts_system_vim-keybindings.html-Default": "vimkeybindings"
+          "brave-__home_tristan_.local_share_scripts_system_vim-keybindings.html-Default": "vimkeybindings",
+          "nvim": "org.neovim.nvim"
         },
         "rewrite": {
           "Firefox Web Browser": "Firefox"
