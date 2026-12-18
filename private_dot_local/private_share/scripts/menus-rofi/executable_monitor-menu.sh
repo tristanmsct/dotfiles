@@ -31,9 +31,9 @@ fi
 selected="$(echo -e "$extend\n$external\n$mirror" | monitor_cmd)"
 
 case "$selected" in
-    "$extend") state_set ".monitor.pref" "extend" ;;
-    "$external") state_set ".monitor.pref" "external" ;;
-    "$mirror") state_set ".monitor.pref" "mirror" ;;
+    "$extend") state_set ".monitor.layout_preference" "extend" ;;
+    "$external") state_set ".monitor.layout_preference" "external" ;;
+    "$mirror") state_set ".monitor.layout_preference" "mirror" ;;
     *)           exit 0 ;;
 esac
 

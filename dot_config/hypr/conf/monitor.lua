@@ -9,7 +9,7 @@
 -- --------------------------------------------------------------------------------------
 -- Base setup
 -- --------------------------------------------------------------------------------------
-local profiles = require("scripts.monitor-utils")
+local monitor_utils = require("scripts.monitor-utils")
 local smw = require("plugins.split-monitor-workspaces")
 local state = require("scripts.state-utils")
 
@@ -26,7 +26,7 @@ smw.setup({
 -- Helper functions
 -- --------------------------------------------------------------------------------------
 local function set_integrated_monitor()
-    local s = profiles.MONITORS.internal
+    local s = monitor_utils.MONITOR_CATALOG.internal
     hl.monitor({
         output              = s.name,
         disabled            = false,
@@ -38,9 +38,9 @@ local function set_integrated_monitor()
     })
 end
 
-local function setup_monitors(profile)
-    local external_only = profile == "external_only"
-    local mirror        = profile == "mirror"
+local function setup_monitors(layout_mode)
+    local external_only = layout_mode == "external_only"
+    local mirror        = layout_mode == "mirror"
     local priority, max_workspaces = {}, {}
 
     if external_only then
@@ -56,7 +56,7 @@ local function setup_monitors(profile)
             if mirror then
                 hl.monitor({ output = mon.name, mirror = "eDP-1" })
             else
-                local s = profiles.settings_for(mon)
+                local s = monitor_utils.settings_for(mon)
                 local opts = {
                     output              = mon.name,
                     mode                = s.mode,
@@ -78,37 +78,47 @@ local function setup_monitors(profile)
     smw.setup({ monitor_priority = priority, max_workspaces = max_workspaces })
 end
 
-local function setup_workspaces(profile)
-    if profile == "fallback" then
+local function setup_workspaces(layout_mode)
+    if layout_mode == "fallback" then
         set_integrated_monitor()
-        state.set("monitor", "pref", "extend")
+        state.set("monitor", "layout_preference", "extend")
     else
-        setup_monitors(profile)
+        setup_monitors(layout_mode)
     end
 end
 
-local function current_profile()
-    local hw = profiles.detect(hl.get_monitors(), hl.get_monitors({ all = true }))
-    return profiles.resolve(hw, state.get("monitor", "pref") or "auto")
+local function current_layout_mode()
+    local active = hl.get_monitors()
+    local all = hl.get_monitors({ all = true })
+    local topology = monitor_utils.detect_topology(active, all)
+    local layout_preference = state.get("monitor", "layout_preference") or "auto"
+    return monitor_utils.resolve_layout_mode(topology, layout_preference)
 end
 
-local function apply(profile)
-    state.set("monitor", "applied", profile)
-    setup_workspaces(profile)
+local function persist_setup_id()
+    local monitors = hl.get_monitors({ all = true })
+    state.set("monitor", "setup_id", monitor_utils.detect_setup_id(monitors))
+end
+
+local function apply_layout_mode(layout_mode)
+    state.set("monitor", "layout_mode", layout_mode)
+    setup_workspaces(layout_mode)
 end
 
 -- --------------------------------------------------------------------------------------
 -- Monitor setup
 -- --------------------------------------------------------------------------------------
-local prev = state.get("monitor", "applied")
-local profile = current_profile()
-if profile ~= prev then state.set("monitor", "settle", true) end
-apply(profile)
+local previous_layout_mode = state.get("monitor", "layout_mode")
+local layout_mode = current_layout_mode()
+persist_setup_id()
+if layout_mode ~= previous_layout_mode then state.set("monitor", "settle", true) end
+apply_layout_mode(layout_mode)
 
 hl.on("monitor.layout_changed", function()
-    local profile = current_profile()
-    if profile ~= state.get("monitor", "applied") then
-        apply(profile)
+    persist_setup_id()
+    local layout_mode = current_layout_mode()
+    if layout_mode ~= state.get("monitor", "layout_mode") then
+        apply_layout_mode(layout_mode)
         hl.dispatch(hl.dsp.exec_cmd("hyprctl reload"))
     elseif state.get("monitor", "settle") then
         state.set("monitor", "settle", nil)
@@ -119,5 +129,6 @@ end)
 
 -- So new monitor get the new wallpaper. No need to do it on remove.
 hl.on("monitor.added", function()
+    persist_setup_id()
     hl.dispatch(hl.dsp.exec_cmd("waypaper --restore"))
 end)
