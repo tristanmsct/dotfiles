@@ -27,6 +27,7 @@ local monitor_utils = require("scripts.monitor-utils")
 -- --------------------------------------------------------------------------------------
 hl.bind("SUPER + RETURN", e("kitty"), { description = "Open Kitty terminal" })
 hl.bind("SUPER + B", e("brave"), { description = "Open Brave web browser" })
+hl.bind("SUPER + ALT + B", e("brave --incognito"), { description = "Open a Brave web browser private session" })
 hl.bind("SUPER + E", e("nautilus"), { description = "Open file manager" })
 hl.bind("SUPER + ALT + E", e("nautilus -s " .. os.getenv("HOME") .. "/Nextcloud/03-Notes/Wikis/Computers/Linux"), { description = "Open file manager in wikis" })
 hl.bind("SUPER + SHIFT + E", e("kitty --app-id yazi -e yazi"), { description = "Open Yazi" })
@@ -200,7 +201,7 @@ hl.bind("switch:on:Lid Switch", monitor_utils.close_lid, { locked = true })
 -- Scratchpads
 -- --------------------------------------------------------------------------------------
 hl.bind("SUPER + ALT + RETURN", scratchpad.scratch_kitty)
-hl.bind("SUPER + ALT + B", scratchpad.scratch_bitwarden)
+hl.bind("SUPER + ALT + V", scratchpad.scratch_bitwarden)
 
 -- --------------------------------------------------------------------------------------
 -- Fn keys
