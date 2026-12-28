@@ -37,11 +37,5 @@
     },
     "chat.disableAIFeatures": false,
     "chat.viewSessions.orientation": "stacked",
-    "jupyter.askForKernelRestart": false,
-    "github.copilot.enable": {
-      "*": false,
-      "plaintext": false,
-      "markdown": false,
-      "scminput": false
-    }
+    "jupyter.askForKernelRestart": false
 }
