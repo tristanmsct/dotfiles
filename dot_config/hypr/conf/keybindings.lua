@@ -126,7 +126,7 @@ hl.bind("SUPER + SHIFT + D", e("dunstctl history-pop"), { description = "Replay 
 
 hl.bind("SUPER + ALT + C", e("networkpwd"), { description = "Show wifi network password" })
 
-hl.bind("SUPER + SHIFT + P", e("gtk-launch cheatsheet.desktop"), { description = "Show a system paths cheat sheet" })
+hl.bind("SUPER + SHIFT + P", e("gtk-launch cheatsheet.desktop"), { description = "Show a system paths cheat sheet for important files and directories" })
 
 hl.bind("SUPER + SHIFT + V", e("gtk-launch vimkeybindings.desktop"), { description = "Show a vim keybindings cheat sheet" })
 

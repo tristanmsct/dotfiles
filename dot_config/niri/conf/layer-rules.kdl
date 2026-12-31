@@ -3,9 +3,8 @@ layer-rule {
 
     geometry-corner-radius 12
 
-
     popups {
-        opacity 0.5
+        // opacity 0.5
         geometry-corner-radius 20 10 20 10
 
         background-effect {
@@ -20,4 +19,12 @@ layer-rule {
 layer-rule {
     match namespace="^awww-daemon$"
     place-within-backdrop true
+}
+
+layer-rule {
+    match namespace="^logout_dialog$"
+    place-within-backdrop true
+    background-effect {
+        blur true
+    }
 }

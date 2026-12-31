@@ -44,6 +44,7 @@ window-rule {
     match app-id="^kitty$"
 
     geometry-corner-radius 12
+    open-maximized true
 
     background-effect {
         xray true
@@ -51,4 +52,10 @@ window-rule {
         noise 0.0
         saturation 1
     }
+}
+
+window-rule {
+    match app-id="^codium$"
+
+    open-maximized true
 }
